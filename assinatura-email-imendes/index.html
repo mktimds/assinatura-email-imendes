@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Assinatura IMendes</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: ferramenta em duas colunas — formulário à esquerda, prévia do e-mail à direita; passos de instalação abaixo */
+:root{
+  --bg:#f3f3ef; --surface:#ffffff; --fg:#13162c; --muted:#4b5563; --line:#dcdcd3;
+  --accent:#eabd32; --accent-ink:#13162c; --navy:#13162c; --field:#ffffff; --focus:#c69f3b;
+  --ok:#1f7a4d; --warn:#a15c07;
+  --display:"Poppins",Arial,sans-serif; --body:"Inter",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d0f1f; --surface:#161a33; --fg:#eef0f6; --muted:#a3a9bd; --line:#2a3050;
+  --accent:#eabd32; --accent-ink:#13162c; --navy:#13162c; --field:#0f1226; --focus:#eabd32;
+  --ok:#5fcf98; --warn:#f0b35a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0f1f; --surface:#161a33; --fg:#eef0f6; --muted:#a3a9bd; --line:#2a3050;
+  --accent:#eabd32; --accent-ink:#13162c; --navy:#13162c; --field:#0f1226; --focus:#eabd32;
+  --ok:#5fcf98; --warn:#f0b35a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:32px 56px;display:grid;gap:28px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rings{width:44px;height:44px;flex:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin:0;text-wrap:balance}
+.lede{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+h2{font-family:var(--display);font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+form{display:grid;gap:14px;margin-top:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+label{display:grid;gap:5px;font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+label span.req{color:var(--focus)}
+input{font:inherit;font-size:.95rem;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;min-width:0}
+input:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
+input[aria-invalid="true"]{border-color:var(--warn)}
+.field-msg{font-weight:500;font-size:.78rem;color:var(--warn);min-height:0}
+.field-msg:empty{display:none}
+.field-hint{font-weight:400;font-size:.76rem;letter-spacing:0;color:var(--muted)}
+.opt{font-weight:400;letter-spacing:0}
+.example{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:8px;padding:8px 10px}
+.example button{margin-left:auto}
+.preview-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mail{margin-top:14px;background:#ffffff;color:#222;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mail-top{background:#f6f7f9;border-bottom:1px solid #e5e7eb;padding:10px 14px;font-size:.8rem;color:#5f6368;display:grid;gap:2px}
+.mail-body{padding:18px 16px 22px;font-family:Arial,sans-serif;font-size:14px;color:#222;overflow-x:auto}
+.mail-body p{margin:0 0 14px}
+#sig img{max-width:none}
+label .lbl{display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 16px;font-weight:600}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-family:var(--display);font-weight:700}
+button.primary:hover{filter:brightness(1.05)}
+button.small{padding:4px 10px;font-size:.78rem;border-radius:7px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:.85rem;font-weight:600;color:var(--ok)}
+.status.warn{color:var(--warn)}
+textarea{width:100%;min-height:140px;margin-top:12px;font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:10px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:860px){ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){ol.steps{grid-template-columns:1fr}}
+ol.steps li{counter-increment:s;display:grid;gap:6px;align-content:start;min-width:0}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#eabd32;font-size:.9rem}
+ol.steps b{font-weight:600}
+ol.steps p{margin:0;color:var(--muted);font-size:.88rem}
+kbd{font:600 .78rem var(--body);background:color-mix(in srgb,var(--fg) 8%,transparent);border-radius:5px;padding:1px 6px;color:var(--fg)}
+.tips{margin:18px 0 0;padding:0 0 0 18px;color:var(--muted);font-size:.85rem;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="rings" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="20" fill="none" stroke="#eabd32" stroke-width="2"/>
+      <circle cx="22" cy="22" r="13.5" fill="none" stroke="#eabd32" stroke-width="2" opacity=".7"/>
+      <circle cx="22" cy="22" r="7" fill="#eabd32"/>
+    </svg>
+    <div>
+      <h1>Gerador de assinatura IMendes</h1>
+      <p class="lede">Preencha seus dados, confira a prévia e copie. Depois é só colar no Gmail. Quando mudar de cargo ou telefone, volte aqui e gere de novo.</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="t-dados">
+      <h2 id="t-dados">Seus dados</h2>
+      <p class="hint">Campos com <span style="color:var(--focus)">*</span> são obrigatórios. Telefones aceitam qualquer formato.</p>
+      <div class="example" id="exampleNote" hidden>
+        <span>Os dados abaixo são um exemplo.</span>
+        <button type="button" class="small" id="clearBtn">Limpar campos</button>
+      </div>
+      <form id="f" novalidate>
+        <label for="nome"><span class="lbl">Nome completo <span class="req">*</span></span>
+          <input id="nome" name="nome" autocomplete="name" placeholder="Ex.: Ana Souza">
+        </label>
+        <label for="cargo"><span class="lbl">Cargo <span class="req">*</span></span>
+          <input id="cargo" name="cargo" autocomplete="organization-title" placeholder="Ex.: Analista de Marketing">
+        </label>
+        <label for="email"><span class="lbl">E-mail corporativo <span class="req">*</span></span>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="nome@imendes.com.br">
+          <span class="field-msg" id="emailMsg"></span>
+        </label>
+        <label for="emailTime"><span class="lbl">E-mail do time <span class="opt">(opcional)</span></span>
+          <input id="emailTime" name="emailTime" type="email" placeholder="Ex.: rh@imendes.com.br">
+          <span class="field-hint">Preencha só se o seu setor tem um e-mail compartilhado.</span>
+          <span class="field-msg" id="emailTimeMsg"></span>
+        </label>
+        <div class="row">
+          <label for="telefone">Telefone
+            <input id="telefone" name="telefone" inputmode="tel" placeholder="(11) 3333-4444">
+          </label>
+          <label for="whatsapp">WhatsApp
+            <input id="whatsapp" name="whatsapp" inputmode="tel" placeholder="(11) 99999-8888">
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="t-previa">
+      <div class="preview-head">
+        <h2 id="t-previa">Prévia no e-mail</h2>
+        <span class="hint">É assim que o destinatário vai ver.</span>
+      </div>
+      <div class="mail">
+        <div class="mail-top"><span><b>Para:</b> cliente@empresa.com.br</span><span><b>Assunto:</b> Proposta comercial</span></div>
+        <div class="mail-body">
+          <p>Olá, tudo bem?<br>Segue em anexo a proposta conforme combinamos.</p>
+          <div id="sig"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copyBtn">Copiar assinatura</button>
+        <button type="button" id="codeBtn">Copiar código HTML</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+      <textarea id="codeBox" readonly hidden aria-label="Código HTML da assinatura"></textarea>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="t-gmail">
+    <h2 id="t-gmail">Como instalar no Gmail</h2>
+    <p class="hint">Faça no computador, pelo navegador. Leva menos de um minuto.</p>
+    <ol class="steps">
+      <li><b>Copie a assinatura</b><p>Clique em <kbd>Copiar assinatura</kbd> aqui nesta página.</p></li>
+      <li><b>Abra as configurações</b><p>No Gmail, clique na engrenagem e depois em <kbd>Ver todas as configurações</kbd>. Fique na aba <b>Geral</b>.</p></li>
+      <li><b>Cole no campo Assinatura</b><p>Role até <b>Assinatura</b>, clique em <kbd>Criar nova</kbd>, dê o nome “IMendes” e cole com <kbd>Ctrl</kbd>+<kbd>V</kbd> (no Mac, <kbd>Cmd</kbd>+<kbd>V</kbd>).</p></li>
+      <li><b>Defina como padrão e salve</b><p>Em <b>Padrões de assinatura</b>, escolha “IMendes” para novos e-mails e respostas. Role até o fim e clique em <kbd>Salvar alterações</kbd>.</p></li>
+    </ol>
+    <ul class="tips">
+      <li>Se já existir uma assinatura antiga, apague-a antes de colar a nova.</li>
+      <li>Para atualizar depois, repita os passos: gere de novo aqui, apague a antiga no Gmail e cole a nova.</li>
+      <li>Se o botão de copiar não funcionar no seu navegador, selecione a assinatura na prévia com o mouse e copie com <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO DA EMPRESA (só o marketing altera) ===== */
+// Imagens hospedadas neste mesmo site (GitHub Pages), pasta img/assinatura/.
+// Para trocar uma imagem, substitua o arquivo MANTENDO O MESMO NOME: assinaturas já coladas apontam para esses endereços.
+const BASE = "https://mktimds.github.io/assinatura-email-imendes/img/assinatura/";
+const IMG = f => BASE + f;
+const EMPRESA = {
+  logoUrl: IMG("logo.png"), // PNG 280×200 com fundo branco (2x do tamanho exibido)
+  logoLargura: 140, logoAltura: 100, // tamanho exibido em px (menor para caber melhor no celular)
+  site: "https://www.imendes.com.br",
+  siteTexto: "imendes.com.br",
+  instagram: "https://www.instagram.com/grupoimendes/",
+  linkedin: "https://www.linkedin.com/company/imendes/",
+  youtube: "https://www.youtube.com/@grupoimendes"
+};
+const ICONES = {                    // PNG 60×60, exibidos em 18px
+  telefone:  IMG("telefone.png"),
+  whatsapp:  IMG("whatsapp.png"),
+  email:     IMG("email.png"),
+  site:      IMG("site.png"),
+  instagram: IMG("instagram.png"), // 40×40 (2x)
+  linkedin:  IMG("linkedin.png"), // 44×44 (2x)
+  youtube:   IMG("youtube.png")  // 44×38 (2x)
+};
+const TAM_REDE = { instagram:[20,20], linkedin:[22,22], youtube:[22,19] }; // exibição = metade do arquivo
+// Certificações exibidas na faixa abaixo da assinatura. Para remover a faixa, deixe a lista vazia: []
+const CERTIFICACOES = [
+  { selo: IMG("selo-iso-27001.png"), alt: "Selo ISO/IEC 27001:2022 Empresa Certificada",
+    texto: "Sistema de Gestão da Segurança da Informação certificado conforme a ISO/IEC 27001:2022." },
+  { selo: IMG("selo-iso-27701.png"), alt: "Selo ISO/IEC 27701:2025 Empresa Certificada",
+    texto: "Sistema de Gestão de Informações sobre Privacidade certificado conforme a ISO/IEC 27701:2025." }
+];
+const TAM_SELO = 72; // px exibidos (arquivos PNG 160×160, recorte redondo)
+// A prévia usa as mesmas imagens hospedadas (mesmo site), então não há cópias locais.
+const PREVIEW_IMG = {};
+const DOMINIO = "@imendes.com.br";
+const DOMINIOS = ["@imendes.com.br", "@hubtax.com.br"]; // domínios aceitos sem aviso
+const EXEMPLO = {nome:"Ana Souza", cargo:"Analista de Marketing", email:"ana.souza@imendes.com.br", telefone:"1133334444", whatsapp:"11999998888"};
+const KEY = "imendes-assinatura-v1";
+/* ============================================================ */
+
+const C = {navy:"#13162c", amber:"#c69f3b", yellow:"#eabd32", slate:"#4b5563"};
+const ids = ["nome","cargo","email","emailTime","telefone","whatsapp"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Números nacionais sem DDD: 0800/0300/0500/0900 (11 dígitos) e 3003/4003/4004/4020… (8 dígitos)
+const isNacional = d => /^0[3589]00\d{7}$/.test(d);
+const isUnico = d => /^[34]00\d{5}$/.test(d);
+function digitsBR(v){
+  let d = String(v||"").replace(/\D/g,"");
+  if (isNacional(d)) return d;
+  if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
+  if (d.startsWith("0")) d = d.replace(/^0+/,"");
+  return d;
+}
+function fmtBR(v){
+  const d = digitsBR(v);
+  if (isNacional(d)) return `${d.slice(0,4)} ${d.slice(4,7)} ${d.slice(7)}`;
+  if (isUnico(d)) return `${d.slice(0,4)}-${d.slice(4)}`;
+  if (d.length === 11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+  return String(v||"").trim();
+}
+function telHref(v){
+  const d = digitsBR(v);
+  return isNacional(d) || isUnico(d) ? `tel:${d}` : `tel:+55${d}`;
+}
+const dominioOk = e => DOMINIOS.some(s => e.toLowerCase().endsWith(s));
+
+function read(){ const o={}; ids.forEach(k=>o[k]=$(k).value.trim()); return o; }
+
+function buildSignature(d){
+  const nome = esc(d.nome || "Seu nome");
+  const cargo = esc(d.cargo || "Seu cargo");
+  const email = esc(d.email || "seu.nome" + DOMINIO);
+  const td = 'style="padding:0;font-family:Arial,Helvetica,sans-serif;"';
+  const lnk = `color:${C.navy};text-decoration:none;`;
+  const ico = (key, alt, size=18) => ICONES[key]
+    ? `<img src="${esc(ICONES[key])}" width="${size}" height="${size}" alt="${alt}" style="display:block;border:0;width:${size}px;height:${size}px;">`
+    : "";
+  const fb = {telefone:"T", whatsapp:"W", email:"E"};
+  // Contatos em grade de 2 colunas: telefones numa linha, e-mails na outra
+  const item = (key, alt, inner, span) => [
+    `<td width="18" valign="middle" style="padding:2px 8px 2px 0;width:18px;">${ico(key, alt) || `<span style="font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:${C.amber};">${fb[key]}</span>`}</td>`,
+    `<td${span ? ` colspan="${span}"` : ""} valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:${C.navy};white-space:nowrap;">${inner}</td>`
+  ].join("");
+  const vazio = `<td></td><td></td>`;
+  const pair = (a, b) => !a && !b ? "" : `<tr>${a || b}${a && b ? `<td style="width:18px;padding:0;">&nbsp;</td>${b}` : `<td></td>${vazio}`}</tr>`;
+  const tel = d.telefone ? item("telefone","Telefone",`<a href="${telHref(d.telefone)}" style="${lnk}">${esc(fmtBR(d.telefone))}</a>`) : "";
+  const wpp = d.whatsapp ? item("whatsapp","WhatsApp",`<a href="https://wa.me/55${digitsBR(d.whatsapp)}" style="${lnk}">${esc(fmtBR(d.whatsapp))}</a>`) : "";
+  // E-mails ocupam a linha toda (colspan 4) para não alargar a coluna dos telefones
+  const em1 = `<tr>${item("email","E-mail",`<a href="mailto:${email}" style="${lnk}">${email}</a>`, 4)}</tr>`;
+  const et = esc(d.emailTime || "");
+  const em2 = d.emailTime ? `<tr>${item("email","E-mail do time",`<a href="mailto:${et}" style="${lnk}">${et}</a><span style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:${C.slate};">&nbsp;(time)</span>`, 4)}</tr>` : "";
+  // E-mails um por linha (são longos); telefones lado a lado
+  const lines = [pair(tel, wpp), em1, em2].filter(Boolean);
+
+  const logo = EMPRESA.logoUrl
+    ? `<a href="${esc(EMPRESA.site)}" style="text-decoration:none;"><img src="${esc(EMPRESA.logoUrl)}" width="${EMPRESA.logoLargura}" height="${EMPRESA.logoAltura}" alt="IMendes" style="display:block;border:0;width:${EMPRESA.logoLargura}px;height:${EMPRESA.logoAltura}px;"></a>`
+    : `<a href="${esc(EMPRESA.site)}" style="text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:bold;color:${C.navy};letter-spacing:-0.5px;">IMendes<span style="color:${C.yellow};">.</span></a>`;
+
+  // Rede/site: ícone + nome, cada item numa célula para alinhar no Gmail e no Outlook
+  // Site: ícone + texto. Redes: só o ícone oficial, com link
+  const siteItem = `<td valign="middle" style="padding:0 6px 0 0;"><a href="${esc(EMPRESA.site)}" style="text-decoration:none;">${ico("site", "Site", 18)}</a></td><td valign="middle" style="padding:0 16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;"><a href="${esc(EMPRESA.site)}" style="${lnk}font-weight:bold;">${esc(EMPRESA.siteTexto)}</a></td>`;
+  const rede = (key, url, label) => {
+    if (!url) return "";
+    const [w, hgt] = TAM_REDE[key] || [20, 20];
+    const inner = ICONES[key]
+      ? `<img src="${esc(ICONES[key])}" width="${w}" height="${hgt}" alt="${label}" style="display:block;border:0;width:${w}px;height:${hgt}px;">`
+      : `<span style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:${C.navy};">${label}</span>`;
+    return `<td valign="middle" style="padding:0 10px 0 0;"><a href="${esc(url)}" style="text-decoration:none;">${inner}</a></td>`;
+  };
+  const social = `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>${
+    siteItem +
+    rede("instagram", EMPRESA.instagram, "Instagram") +
+    rede("linkedin", EMPRESA.linkedin, "LinkedIn") +
+    rede("youtube", EMPRESA.youtube, "YouTube")
+  }</tr></table>`;
+
+  // Faixa de certificações: linha cinza, selos à esquerda e texto à direita
+  const certs = CERTIFICACOES.length ? `
+<tr><td colspan="2" style="padding:14px 0 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td colspan="2" style="padding:12px 0 0 0;border-top:1px solid #e3e4e8;">
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>
+${CERTIFICACOES.map(c => `<td valign="middle" style="padding:0 8px 0 0;"><img src="${esc(c.selo)}" width="${TAM_SELO}" height="${TAM_SELO}" alt="${esc(c.alt)}" style="display:block;border:0;width:${TAM_SELO}px;height:${TAM_SELO}px;"></td>`).join("")}
+<td valign="middle" width="250" style="padding:0 0 0 8px;width:250px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:15px;color:${C.slate};">${CERTIFICACOES.map(c => esc(c.texto)).join("<br>")}</td>
+</tr></table>
+</td></tr>` : "";
+
+  return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:${C.navy};">
+<tr>
+<td valign="middle" style="padding:0 18px 0 0;border-right:2px solid ${C.yellow};">${logo}</td>
+<td valign="middle" style="padding:0 0 0 18px;font-family:Arial,Helvetica,sans-serif;">
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+<tr><td ${td}><span style="font-size:16px;font-weight:bold;color:${C.navy};">${nome}</span></td></tr>
+<tr><td style="padding:2px 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:${C.slate};">${cargo}</td></tr>
+<tr><td style="padding:0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+${lines.join("\n")}
+</table></td></tr>
+<tr><td style="padding:10px 0 0 0;">${social}</td></tr>
+</table>
+</td>
+</tr>${certs}
+</table>`;
+}
+
+function plainText(d){
+  return [d.nome, d.cargo, d.telefone && "T " + fmtBR(d.telefone), d.whatsapp && "W " + fmtBR(d.whatsapp), "E " + d.email, d.emailTime && "E " + d.emailTime + " (e-mail do time)", EMPRESA.siteTexto, ...CERTIFICACOES.map(c => c.texto)].filter(Boolean).join("\n");
+}
+
+function validate(d){
+  const missing = ["nome","cargo","email"].filter(k=>!d[k]);
+  ["nome","cargo","email"].forEach(k=>$(k).setAttribute("aria-invalid", missing.includes(k) && $(k).dataset.touched ? "true":"false"));
+  let emailWarn = "";
+  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) emailWarn = "Esse e-mail parece incompleto.";
+  else if (d.email && !dominioOk(d.email)) emailWarn = `Use seu e-mail corporativo (${DOMINIO}).`;
+  $("emailMsg").textContent = emailWarn;
+  if (emailWarn) $("email").setAttribute("aria-invalid", "true");
+  let timeWarn = "";
+  if (d.emailTime && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.emailTime)) timeWarn = "Esse e-mail parece incompleto.";
+  else if (d.emailTime && !dominioOk(d.emailTime)) timeWarn = `Use o e-mail do time no domínio ${DOMINIO}.`;
+  else if (d.emailTime && d.email && d.emailTime.toLowerCase() === d.email.toLowerCase()) timeWarn = "É igual ao seu e-mail individual. Deixe em branco se o time não tem um e-mail próprio.";
+  $("emailTimeMsg").textContent = timeWarn;
+  $("emailTime").setAttribute("aria-invalid", timeWarn ? "true" : "false");
+  return {ok: !missing.length && !/incompleto/.test(emailWarn) && !/incompleto/.test(timeWarn), missing};
+}
+
+let lastHTML = "";
+function usePreviewImages(local){
+  $("sig").querySelectorAll("img").forEach(img => {
+    if (!img.dataset.src) img.dataset.src = img.getAttribute("src");
+    const hosted = img.dataset.src;
+    img.setAttribute("src", local && PREVIEW_IMG[hosted] ? PREVIEW_IMG[hosted] : hosted);
+  });
+}
+function render(){
+  const d = read();
+  lastHTML = buildSignature(d);
+  $("sig").innerHTML = lastHTML;
+  usePreviewImages(true);
+  const v = validate(d);
+  $("copyBtn").disabled = $("codeBtn").disabled = !v.ok;
+  $("status").textContent = v.ok ? "" : "Preencha nome, cargo e e-mail para copiar.";
+  $("status").className = v.ok ? "status" : "status warn";
+  $("codeBox").hidden = true;
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
+  $("exampleNote").hidden = !(d.nome === EXEMPLO.nome && d.email === EXEMPLO.email);
+}
+
+function say(msg, warn){ $("status").textContent = msg; $("status").className = warn ? "status warn" : "status"; }
+
+$("copyBtn").addEventListener("click", () => {
+  const d = read();
+  const fallback = () => {
+    usePreviewImages(false); // a seleção precisa levar as URLs do Drive, não as cópias locais
+    const r = document.createRange(); r.selectNodeContents($("sig"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    let done = false; try { done = document.execCommand("copy"); } catch(e){}
+    if (done){ s.removeAllRanges(); usePreviewImages(true); say("Assinatura copiada. Agora cole no Gmail."); }
+    else say("A assinatura está selecionada. Pressione Ctrl+C (ou Cmd+C) para copiar.", true);
+  };
+  try {
+    if (!navigator.clipboard || !window.ClipboardItem) return fallback();
+    navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([lastHTML], {type:"text/html"}),
+      "text/plain": new Blob([plainText(d)], {type:"text/plain"})
+    })]).then(() => say("Assinatura copiada. Agora cole no Gmail."), fallback);
+  } catch(e){ fallback(); }
+});
+
+$("codeBtn").addEventListener("click", () => {
+  const box = $("codeBox"); box.value = lastHTML; box.hidden = false;
+  const sel = () => { box.focus(); box.select(); say("Código selecionado. Pressione Ctrl+C para copiar.", true); };
+  try {
+    navigator.clipboard.writeText(lastHTML).then(() => say("Código HTML copiado."), sel);
+  } catch(e){ sel(); }
+});
+
+$("clearBtn").addEventListener("click", () => { ids.forEach(k=>$(k).value=""); render(); $("nome").focus(); });
+
+ids.forEach(k => {
+  $(k).addEventListener("input", render);
+  $(k).addEventListener("blur", () => { $(k).dataset.touched = "1"; if ((k==="telefone"||k==="whatsapp") && $(k).value) $(k).value = fmtBR($(k).value); render(); });
+});
+
+(function init(){
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const start = saved && saved.nome ? saved : EXEMPLO;
+  ids.forEach(k => $(k).value = (k==="telefone"||k==="whatsapp") && start[k] ? fmtBR(start[k]) : (start[k]||""));
+  render();
+})();
+</script>
+</body>
+</html>
